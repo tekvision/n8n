@@ -19,6 +19,7 @@ interface InputLabelProps {
 	underline?: boolean;
 	showTooltip?: boolean;
 	showOptions?: boolean;
+	inputId?: string;
 }
 
 defineOptions({ name: 'N8nInputLabel' });
@@ -44,7 +45,7 @@ const addTargetBlank = (html: string) =>
 		<div :class="$style.labelRow">
 			<label
 				v-if="label || $slots.options"
-				:for="inputName"
+				:for="inputId"
 				:class="{
 					'n8n-input-label': true,
 					[$style.inputLabel]: true,

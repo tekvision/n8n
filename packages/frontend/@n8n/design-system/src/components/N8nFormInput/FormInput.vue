@@ -23,6 +23,8 @@ import N8nLink from '../N8nLink';
 import N8nOption from '../N8nOption';
 import N8nSelect from '../N8nSelect';
 
+import { uid } from '../../utils/uid';
+
 export interface Props {
 	modelValue: Validatable;
 	label: string;
@@ -52,6 +54,7 @@ export interface Props {
 	teleported?: boolean;
 	tagSize?: 'small' | 'medium' | 'large';
 	autosize?: boolean | { minRows: number; maxRows: number };
+	id?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -79,6 +82,16 @@ const state = reactive({
 });
 
 const inputRef = ref<HTMLTextAreaElement | null>(null);
+
+const inputId = computed(() => {
+	if (props.id) {
+		return props.id;
+	}
+	if (props.name) {
+		return uid(props.name);
+	}
+	return uid('input');
+});
 
 function getInputValidationError(): ReturnType<IValidator['validate']> {
 	const rules = props.validationRules || [];
@@ -254,6 +267,7 @@ defineExpose({ inputRef });
 				@update:model-value="onUpdateModelValue"
 				@blur="onBlur"
 				@focus="onFocus"
+				:id="inputId"
 			/>
 		</div>
 		<div v-if="showErrors" :class="$style.errors">
@@ -269,6 +283,7 @@ defineExpose({ inputRef });
 			</N8nLink>
 		</div>
 		<div v-else-if="infoText" :class="$style.infoText">
+			:input-name="name" :input-id="inputId"
 			<span size="small" v-text="infoText" />
 		</div>
 	</N8nInputLabel>
