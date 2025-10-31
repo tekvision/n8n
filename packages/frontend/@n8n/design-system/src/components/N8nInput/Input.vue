@@ -18,6 +18,7 @@ interface InputProps {
 	maxlength?: number;
 	title?: string;
 	name?: string;
+	id?: string;
 	autocomplete?: InputAutocompletePropType;
 }
 
@@ -74,6 +75,7 @@ defineExpose({ focus, blur, select });
 		:class="['n8n-input', ...classes]"
 		:autocomplete="autocomplete"
 		:name="name"
+		:id="id"
 		:placeholder="placeholder"
 		:disabled="disabled"
 		:readonly="readonly"
